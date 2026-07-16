@@ -24,8 +24,16 @@ function GetSummaryClass() {
       <a :href="props.game.url">{{ props.game.title }}</a>
     </div>
     <div class="card-infobox">
-      <div class="card-infobox-image">
-        <img :src="props.game.cover" />
+      <div class="infobox-left">
+        <div class="card-infobox-image">
+          <img :src="props.game.cover" />
+        </div>
+        <div class="infobox-playtime">
+          <div>Two Weeks:</div>
+          <div>* {{ props.game.playtime_recent }}</div>
+          <div>All Time:</div>
+          <div>* {{ props.game.playtime_all }}</div>
+        </div>
       </div>
 
       <div class="card-infobox-data">

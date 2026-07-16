@@ -78,12 +78,8 @@ async function populateGames(steamid: string) {
   <div className="App">
     <div class="vgpl-main flex flex-col items-center">
       <div class="flex flex-row">
-        <div class="vgpl-title mb-3">
-          {{
-            TargetUser.user?.username
-              ? TargetUser.user.username + "'s Recent Steam Games"
-              : ""
-          }}
+        <div class="vgpl-small-title mb-3">
+          {{ TargetUser?.user?.username || "" }}
         </div>
       </div>
 
@@ -91,7 +87,7 @@ async function populateGames(steamid: string) {
         v-if="TargetUser.user && TargetUser.user.steamlinked"
         class="flex w-full flex-row justify-center"
       >
-        <div v-if="gameData" class="vgpl-card-container">
+        <div v-if="gameData" class="vgpl-recent-card-container">
           <div v-for="game in gameData" :key="game.idx || 1">
             <VgplRecentSteamGameCard :game="game" />
           </div>

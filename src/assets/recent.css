@@ -1,11 +1,19 @@
 /* CSS for the recent games interface */
 
+.vgpl-small-title {
+  @apply text-xl font-bold;
+}
+
 .vgpl-recent-card-container {
-  @apply m-0 flex h-auto max-w-8/10 min-w-105 flex-row flex-nowrap justify-evenly justify-self-center overflow-x-auto rounded border border-neutral-700;
+  @apply m-0 flex h-125 w-80 flex-col justify-start justify-self-center overflow-y-auto rounded border border-neutral-700;
+
+  & > div {
+    @apply flex flex-row justify-center;
+  }
 }
 
 .recent-card-main {
-  @apply m-1 flex w-[420px] flex-col rounded-md border border-gray-950 bg-gray-900 p-4;
+  @apply m-1 flex w-78 flex-col rounded-md border border-gray-950 bg-gray-900 p-4;
 
   & > .card-title {
     @apply text-xl font-semibold text-nowrap text-ellipsis;
@@ -18,15 +26,27 @@
   & > .card-infobox {
     @apply m-1 flex h-auto w-full flex-row rounded-md border-2 border-gray-700 p-1;
 
-    & > .card-infobox-image {
-      @apply m-1 mr-2 flex h-[320] w-[240] flex-col justify-center;
+    & > .infobox-left {
+      @apply m-1 mr-2 flex flex-col justify-center;
 
-      & img {
-        @apply h-auto max-h-full w-auto max-w-full object-contain;
+      & > .card-infobox-image {
+        @apply m-1 mr-2 mb-2 h-40 w-30;
+
+        & img {
+          @apply h-auto max-h-full w-auto max-w-full object-contain;
+        }
       }
 
-      & img:hover {
-        @apply scale-125 shadow-xl/50;
+      & .infobox-playtime {
+        @apply flex flex-col justify-start gap-0.5;
+
+        & > :nth-child(odd) {
+          @apply text-base font-semibold text-neutral-500;
+        }
+
+        & > :nth-child(even) {
+          @apply text-sm font-normal whitespace-pre-wrap text-gray-300;
+        }
       }
     }
 
