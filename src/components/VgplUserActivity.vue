@@ -11,6 +11,8 @@ const gameData: Ref<Steam.RecentGameCards | undefined> = ref<
 >();
 const errorMessage: Ref<string | undefined> = ref<string>();
 
+const username: Ref<string> = ref<string>("Admin");
+
 let TargetUser: Vgpl.OtherUser = {};
 Vgpl.GetUserInfo("Admin") //PUT CORRECT NAME HERE
   .then((response) => {
@@ -76,8 +78,15 @@ async function populateGames(steamid: string) {
 
 <template>
   <div className="App">
-    <div class="vgpl-main max-w-twitch-iframe flex flex-col items-center">
-      <div class="absolute sticky top-0 z-10 flex flex-row bg-inherit">
+    <VgplErrorTemplate
+      v-if="!username.length"
+      message="Username Not Configured!"
+    />
+    <div
+      v-else
+      class="vgpl-main max-w-twitch-iframe flex flex-col items-center"
+    >
+      <div class="sticky top-0 z-10 flex w-full flex-row bg-neutral-950">
         <div class="vgpl-small-title mb-3">Recent Steam Games</div>
       </div>
 

@@ -1,7 +1,7 @@
 /* CSS for the recent games interface */
 
 .vgpl-small-title {
-  @apply text-xl font-bold;
+  @apply w-full text-center text-xl font-bold;
 }
 
 .vgpl-recent-card-container {
