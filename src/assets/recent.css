@@ -80,7 +80,7 @@
     }
 
     &.closed {
-      @apply font-stretch-1000% overflow-y-hidden p-0 pb-0.5 text-center text-xl text-neutral-500;
+      @apply overflow-y-hidden p-0 pb-0.5 text-center text-xl text-neutral-500;
       line-height: 0.75;
     }
   }
