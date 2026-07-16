@@ -3,22 +3,22 @@ import * as IgdbAccess from "@/IgdbInterface";
 
 export interface RecentGameCard extends IgdbAccess.GameCard {
   appid: number; //this is the STEAM app id, not to be confused with the IGDB id
-  playtime_recent: number;
-  playtime_all: number;
+  playtime_2weeks: number;
+  playtime_forever: number;
 }
 
 export const RecentLoadingCard: RecentGameCard = {
   ...IgdbAccess.LoadingCard,
   appid: 0,
-  playtime_recent: 0,
-  playtime_all: 0,
+  playtime_2weeks: 0,
+  playtime_forever: 0,
 };
 
 export const RecentErrorCard: RecentGameCard = {
   ...IgdbAccess.ErrorCard,
   appid: 0,
-  playtime_recent: 0,
-  playtime_all: 0,
+  playtime_2weeks: 0,
+  playtime_forever: 0,
 };
 
 export interface RecentGameEntry {
@@ -70,4 +70,12 @@ export async function GetRecentGamesForUser(
     console.error("GetRecentGamesForSteamUser: " + err);
     return Promise.reject();
   }
+}
+
+export function GetPlaytimeString(minutes: number) {
+  let hours = minutes / 60;
+  hours *= 10;
+  hours = Math.ceil(hours);
+  hours /= 10;
+  return hours + " hours";
 }

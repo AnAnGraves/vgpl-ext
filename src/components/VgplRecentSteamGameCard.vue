@@ -1,7 +1,6 @@
 <script setup lang="tsx">
 import { ref } from "vue";
 import * as Steam from "@/SteamInterface";
-import * as Igdb from "@/IgdbInterface";
 
 interface Props {
   game: Steam.RecentGameCard;
@@ -28,23 +27,15 @@ function GetSummaryClass() {
         <div class="card-infobox-image">
           <img :src="props.game.cover" />
         </div>
-        <div class="infobox-playtime">
-          <div>Two Weeks:</div>
-          <div>* {{ props.game.playtime_recent }}</div>
-          <div>All Time:</div>
-          <div>* {{ props.game.playtime_all }}</div>
-        </div>
       </div>
 
       <div class="card-infobox-data">
-        <div>Developer:</div>
-        <div>{{ Igdb.GetDeveloperString(props.game) }}</div>
-        <div>Publisher:</div>
-        <div>{{ Igdb.GetPublisherString(props.game) }}</div>
-        <div>Genre:</div>
-        <div>{{ Igdb.GetGenreString(props.game) }}</div>
         <div>Released:</div>
         <div>{{ props.game.release_date }}</div>
+        <div>Two Weeks:</div>
+        <div>* {{ Steam.GetPlaytimeString(props.game.playtime_2weeks) }}</div>
+        <div>All Time:</div>
+        <div>* {{ Steam.GetPlaytimeString(props.game.playtime_forever) }}</div>
       </div>
     </div>
     <div class="card-summary-label" @click="SummaryOpen = !SummaryOpen">
@@ -52,7 +43,7 @@ function GetSummaryClass() {
       <div class="vgpl-dropdown-arrow">{{ SummaryOpen ? "^" : "v" }}</div>
     </div>
     <div :class="GetSummaryClass()">
-      {{ JSON.stringify(props.game.desc) }}
+      {{ SummaryOpen ? JSON.stringify(props.game.desc) : "· · ·" }}
     </div>
   </div>
 </template>

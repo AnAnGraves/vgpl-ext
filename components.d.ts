@@ -15,6 +15,7 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView']
     VgplErrorTemplate: typeof import('./src/components/VgplErrorTemplate.vue')['default']
     VgplRecentSteamGameCard: typeof import('./src/components/VgplRecentSteamGameCard.vue')['default']
+    VgplStreamerConfig: typeof import('./src/components/VgplStreamerConfig.vue')['default']
     VgplUserActivity: typeof import('./src/components/VgplUserActivity.vue')['default']
   }
 }

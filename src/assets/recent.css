@@ -5,7 +5,7 @@
 }
 
 .vgpl-recent-card-container {
-  @apply m-0 flex h-125 w-80 flex-col justify-start justify-self-center overflow-y-auto rounded border border-neutral-700;
+  @apply m-0 flex h-screen w-full flex-col justify-start justify-self-center overflow-y-auto rounded border border-neutral-700;
 
   & > div {
     @apply flex flex-row justify-center;
@@ -13,10 +13,10 @@
 }
 
 .recent-card-main {
-  @apply m-1 flex w-78 flex-col rounded-md border border-gray-950 bg-gray-900 p-4;
+  @apply m-1 flex w-75 flex-col rounded-md border border-gray-950 bg-gray-900 p-1;
 
   & > .card-title {
-    @apply text-xl font-semibold text-nowrap text-ellipsis;
+    @apply text-center text-lg font-semibold text-nowrap text-ellipsis;
 
     &:hover {
       @apply underline;
@@ -24,10 +24,10 @@
   }
 
   & > .card-infobox {
-    @apply m-1 flex h-auto w-full flex-row rounded-md border-2 border-gray-700 p-1;
+    @apply m-1 flex h-auto w-full flex-row p-0;
 
     & > .infobox-left {
-      @apply m-1 mr-2 flex flex-col justify-center;
+      @apply m-1 mr-1 flex flex-col justify-center;
 
       & > .card-infobox-image {
         @apply m-1 mr-2 mb-2 h-40 w-30;
@@ -51,7 +51,7 @@
     }
 
     & > .card-infobox-data {
-      @apply m-1 ml-2 flex grow flex-col items-start justify-start justify-items-start p-1 text-left;
+      @apply m-1 ml-1 flex grow flex-col items-start justify-evenly justify-items-start p-1 text-left;
 
       & > :nth-child(odd) {
         @apply text-base font-semibold text-neutral-500;
@@ -64,7 +64,7 @@
   }
 
   & > .card-summary-label {
-    @apply m-1 flex w-full flex-row justify-between rounded-t-sm bg-gray-950 p-1 px-2 hover:bg-neutral-950 active:bg-neutral-900;
+    @apply m-1 mx-auto flex w-95/100 flex-row justify-between rounded-t-sm bg-gray-950 p-1 px-2 hover:bg-neutral-950 active:bg-neutral-900;
 
     /* moves the contained items down on press, but not the actual label */
     &:active > div {
@@ -73,14 +73,15 @@
   }
 
   & > .card-summary-body {
-    @apply m-1 -mt-1 w-full overflow-x-hidden rounded-b-sm bg-gray-800 p-2;
+    @apply mx-auto -mt-1 mb-1 w-95/100 overflow-x-hidden rounded-b-sm bg-gray-800 p-2;
 
     &.open {
       @apply h-[200] overflow-y-auto;
     }
 
     &.closed {
-      @apply overflow-y-hidden text-nowrap text-ellipsis;
+      @apply font-stretch-1000% overflow-y-hidden p-0 pb-0.5 text-center text-xl text-neutral-500;
+      line-height: 0.75;
     }
   }
 }

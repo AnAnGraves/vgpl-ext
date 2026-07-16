@@ -76,11 +76,9 @@ async function populateGames(steamid: string) {
 
 <template>
   <div className="App">
-    <div class="vgpl-main flex flex-col items-center">
-      <div class="flex flex-row">
-        <div class="vgpl-small-title mb-3">
-          {{ TargetUser?.user?.username || "" }}
-        </div>
+    <div class="vgpl-main max-w-twitch-iframe flex flex-col items-center">
+      <div class="absolute sticky top-0 z-10 flex flex-row bg-inherit">
+        <div class="vgpl-small-title mb-3">Recent Steam Games</div>
       </div>
 
       <div
