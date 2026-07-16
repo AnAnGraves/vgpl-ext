@@ -1,6 +1,6 @@
-import './assets/base.css'
+import "./assets/base.css";
 
-import { createApp } from 'vue'
-import Panel from './Panel.vue'
+import { createApp } from "vue";
+import VgplUserActivity from "./components/VgplUserActivity.vue";
 
-createApp(Panel).mount('#panel')
+createApp(VgplUserActivity).mount("#panel");

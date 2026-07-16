@@ -1,23 +1,148 @@
-@import 'tailwindcss';
-
-@utility max-w-twitch-iframe {
-  max-width: 318px;
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@plugin "@iconify/tailwind4" {
+  prefixes: mdi;
 }
 
-:root {
-  --color-background: #ffffff;
-  --color-text: #2c3e50;
+@layer base, override, supermax;
+
+@import "cards.css";
+@import "login.css";
+@import "profile.css";
+@import "register.css";
+@import "recent.css";
+
+html {
+  @apply bg-neutral-950 text-neutral-300;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #181818;
-    --color-text: rgba(235, 235, 235, 0.64);
+.steam-button {
+  /*no particular styling required*/
+
+  &:hover {
+      @apply brightness-125;
+  }
+
+  &:active {
+      @apply brightness-75 translate-y-0.5;
   }
 }
 
-body {
-  background: var(--color-background);
-  color: var(--color-text);
-  min-height: 100vh;
+.nav-dropdown{
+  --dropdown-transition-properties: translate, opacity;
+
+  @apply relative p-2 px-3 pb-1 text-xl tracking-wide font-semibold rounded-lg bg-slate-800 border border-slate-900 flex flex-row items-baseline gap-1;
+
+  & div.dropdown-content {
+    @apply opacity-0 scale-0 absolute right-0 left-auto top-full p-2 transition-(--dropdown-transition-properties) w-max ;
+    @apply bg-none text-slate-400 text-right text-base -translate-y-2.5;
+    @apply flex flex-col justify-start justify-items-start items-end;
+
+      & > button {
+        @apply m-0 pr-2 py-1 pl-3 rounded-lg bg-slate-800 border-2 border-slate-900 whitespace-nowrap w-full right-0 left-auto text-right;
+
+        &:after {
+          @apply font-mono;
+          content: " ○";
+        }
+
+        &:hover:after {
+          @apply font-mono;
+          content: " ●";
+        }
+
+        &:hover {
+          @apply bg-slate-600 text-slate-300;
+        }
+      }
+    }
+
+  &:hover > .dropdown-content {
+    @apply scale-100 opacity-100 translate-y-0;
+  }
+}
+
+.vgpl-navbar {
+  @apply sticky mt-3 flex w-9/10 flex-row justify-between align-bottom sm:mt-10 sm:mb-5;
+
+  & > .steamstatus {
+    @apply w-1/3 self-start text-left;
+  }
+
+  & > .homelink {
+    @apply w-1/3 text-center;
+  }
+
+  & > .loginstatus {
+    @apply w-1/3 self-end text-right flex flex-row justify-end;
+  }
+}
+
+.vgpl-title {
+  @apply text-4xl font-bold;
+}
+
+.vgpl-main {
+  @apply m-1 rounded-md p-2;
+}
+
+.vgpl-button-neutral {
+  @apply col-span-(--profile-form-columns) flex flex-row items-center justify-start p-1 sm:col-span-1;
+
+  & > button {
+    @apply rounded border border-neutral-300 bg-neutral-600 p-1 text-neutral-300;
+
+    &:hover {
+      @apply bg-neutral-500;
+    }
+
+    &:active {
+      @apply translate-y-0.5 bg-neutral-800;
+    }
+
+    &:disabled {
+      @apply border-neutral-500 bg-neutral-700 text-neutral-500;
+
+      &:hover {
+        background-color: currentColor;
+      }
+
+      &:active {
+        @apply translate-y-0;
+        background-color: currentColor;
+      }
+    }
+  }
+}
+
+.vgpl-button {
+  @apply rounded-md border border-blue-900 bg-blue-900 p-1 px-2 text-center text-lg font-semibold;
+
+  &:hover {
+    @apply bg-blue-800 backdrop-saturate-50;
+  }
+
+  &:active {
+    @apply translate-y-0.5 bg-blue-950;
+  }
+}
+
+.vgpl-button-danger {
+  @apply bg-red-900 text-2xl font-medium text-white hover:bg-red-800 active:bg-red-950;
+}
+
+.vgpl-text-danger {
+  @apply text-lg font-semibold text-red-600;
+}
+
+.vgpl-dropdown-arrow {
+  @apply font-bold text-neutral-700;
+}
+
+.vgpl-container {
+  @apply flex w-full flex-col items-center justify-start border-0 bg-inherit;
+}
+
+.vgpl-error-container {
+  @apply m-2 flex flex-row items-center justify-center gap-3 rounded-md border border-neutral-500 px-4 py-3 text-lg font-semibold text-red-600;
 }

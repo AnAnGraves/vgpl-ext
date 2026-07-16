@@ -1,0 +1,52 @@
+/* CSS for the profile page */
+
+.vgpl-profile-form {
+  /*by fixing the labels and buttons at 1 col, increasing column-count allocates more space to inputs*/
+  /*at very small sizes, all fields will just be full width on their own rows*/
+  --column-count: 4;
+  --input-width: calc(var(--column-count) - 2);
+  --halfinput-width: round(down, calc((var(--column-count) - 2) / 2));
+
+  @apply flex w-[600] max-w-9/10 min-w-1/3 flex-col items-center justify-start rounded-xl border-2 border-neutral-500 bg-neutral-800 p-3;
+
+  & > form {
+    @apply w-full;
+
+    & > .row {
+      @apply m-1 grid w-full grid-cols-9 flex-row flex-wrap items-center justify-center;
+      grid-template-columns: repeat(var(--column-count), minmax(0, 1fr));
+
+      & > .label {
+        @apply col-span-(--column-count) min-w-1/5 pr-1 text-left sm:col-span-1 sm:text-right;
+
+        & > label {
+          @apply text-lg text-neutral-400;
+        }
+      }
+
+      & > .input {
+        @apply col-span-(--column-count) w-9/10 justify-self-center p-1 sm:col-span-(--input-width);
+
+        & > input {
+          @apply w-full bg-neutral-500 p-1 text-base text-neutral-900;
+
+          &:disabled {
+            @apply bg-neutral-700 text-center text-neutral-300;
+          }
+        }
+      }
+
+      & > .halfinput {
+        @apply col-span-(--column-count) min-w-3/5 p-1 sm:col-span-(--halfinput-width);
+
+        & > input {
+          @apply w-full bg-neutral-500 p-1 text-base text-neutral-900;
+        }
+      }
+
+      & > .full {
+        @apply col-span-(--column-count) flex w-full flex-row justify-center p-1;
+      }
+    }
+  }
+}

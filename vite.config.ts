@@ -1,52 +1,52 @@
-import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-import vueDevTools from 'vite-plugin-vue-devtools'
-import { resolve } from 'node:path'
-import tailwindcss from '@tailwindcss/vite'
+import tailwindcss from "@tailwindcss/vite";
+import vue from "@vitejs/plugin-vue";
+import { fileURLToPath, URL } from "node:url";
+import AutoImport from "unplugin-auto-import/vite";
+import Components from "unplugin-vue-components/vite";
+import { defineConfig } from "vite";
+import PackageJson from "./package.json" with { type: "json" };
 
-// https://vite.dev/config/
-export default defineConfig(({ command }) => {
-  const isProduction = command === 'build'
+process.env.VITE_APP_VERSION = PackageJson.version;
+if (process.env.NODE_ENV === "production") {
+  process.env.VITE_APP_BUILD_EPOCH = new Date().getTime().toString();
+}
 
-  const buildInputs = {
-    component: resolve(__dirname, 'video_component.html'),
-    config: resolve(__dirname, 'config.html'),
-    mobile: resolve(__dirname, 'mobile.html'),
-    overlay: resolve(__dirname, 'video_overlay.html'),
-    panel: resolve(__dirname, 'panel.html'),
-  }
-
-  const developmentInputs = {
-    ...buildInputs,
-    main: resolve(__dirname, 'index.html'),
-  }
-
-  return {
-    base: isProduction ? './' : '/',
-    build: {
-      rollupOptions: {
-        input: isProduction ? buildInputs : developmentInputs,
-        output: {
-          assetFileNames: '[name]-[hash:8].[ext]',
-          chunkFileNames: '[name]-[hash:8].js',
-          entryFileNames: '[name]-[hash:8].js',
+export default defineConfig({
+  plugins: [
+    vue(),
+    AutoImport({
+      imports: [
+        "vue",
+        "vue-router",
+        "pinia",
+        {
+          "@/store": ["useStore"],
+          "@unhead/vue": ["useHead"],
         },
-      },
-      sourcemap: !isProduction,
+      ],
+      dts: "auto-imports.d.ts",
+      vueTemplate: true,
+    }),
+    Components({
+      dts: "components.d.ts",
+    }),
+    tailwindcss(),
+  ],
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
-    plugins: [
-      tailwindcss(),
-      vue(),
-      vueDevTools(),
-    ],
-    resolve: {
-      alias: {
-        '@': fileURLToPath(new URL('./src', import.meta.url))
-      },
-    },
-    server: {
-      port: 8080,
-    },
-  }
-})
+  },
+  css: {
+    preprocessorMaxWorkers: true,
+  },
+  server: {
+    port: 8080,
+    host: true,
+    allowedHosts: [".local"],
+  },
+  build: {
+    sourcemap: true,
+    minify: false,
+  },
+});

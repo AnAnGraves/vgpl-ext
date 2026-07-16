@@ -1,6 +1,14 @@
-import './assets/base.css'
+import "./assets/base.css";
 
-import { createApp } from 'vue'
-import App from './App.vue'
+import { createApp } from "vue";
+import App from "./App.vue";
+import router from "@/router";
+import { createHead } from "@unhead/vue/client";
 
-createApp(App).mount('#app')
+const app = createApp(App);
+const head = createHead();
+
+app.use(router);
+app.use(head);
+
+app.mount("#app");

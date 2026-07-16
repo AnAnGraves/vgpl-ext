@@ -1,0 +1,66 @@
+/* CSS for the recent games interface */
+
+.vgpl-recent-card-container {
+  @apply m-0 flex h-auto max-w-8/10 min-w-105 flex-row flex-nowrap justify-evenly justify-self-center overflow-x-auto rounded border border-neutral-700;
+}
+
+.recent-card-main {
+  @apply m-1 flex w-[420px] flex-col rounded-md border border-gray-950 bg-gray-900 p-4;
+
+  & > .card-title {
+    @apply text-xl font-semibold text-nowrap text-ellipsis;
+
+    &:hover {
+      @apply underline;
+    }
+  }
+
+  & > .card-infobox {
+    @apply m-1 flex h-auto w-full flex-row rounded-md border-2 border-gray-700 p-1;
+
+    & > .card-infobox-image {
+      @apply m-1 mr-2 flex h-[320] w-[240] flex-col justify-center;
+
+      & img {
+        @apply h-auto max-h-full w-auto max-w-full object-contain;
+      }
+
+      & img:hover {
+        @apply scale-125 shadow-xl/50;
+      }
+    }
+
+    & > .card-infobox-data {
+      @apply m-1 ml-2 flex grow flex-col items-start justify-start justify-items-start p-1 text-left;
+
+      & > :nth-child(odd) {
+        @apply text-base font-semibold text-neutral-500;
+      }
+
+      & > :nth-child(even) {
+        @apply text-sm font-normal whitespace-pre-wrap text-gray-300;
+      }
+    }
+  }
+
+  & > .card-summary-label {
+    @apply m-1 flex w-full flex-row justify-between rounded-t-sm bg-gray-950 p-1 px-2 hover:bg-neutral-950 active:bg-neutral-900;
+
+    /* moves the contained items down on press, but not the actual label */
+    &:active > div {
+      @apply translate-y-0.5;
+    }
+  }
+
+  & > .card-summary-body {
+    @apply m-1 -mt-1 w-full overflow-x-hidden rounded-b-sm bg-gray-800 p-2;
+
+    &.open {
+      @apply h-[200] overflow-y-auto;
+    }
+
+    &.closed {
+      @apply overflow-y-hidden text-nowrap text-ellipsis;
+    }
+  }
+}
