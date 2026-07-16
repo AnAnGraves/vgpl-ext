@@ -7,6 +7,9 @@ yarn-error.log*
 lerna-debug.log*
 .pnpm-debug.log*
 
+*.key
+*.crt
+
 #unplugin auto-generated files
 auto-imports.d.ts
 

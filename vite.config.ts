@@ -5,6 +5,9 @@ import AutoImport from "unplugin-auto-import/vite";
 import Components from "unplugin-vue-components/vite";
 import { defineConfig } from "vite";
 import PackageJson from "./package.json" with { type: "json" };
+import fs from "fs";
+import path from "path";
+import { resolve } from "path";
 
 process.env.VITE_APP_VERSION = PackageJson.version;
 if (process.env.NODE_ENV === "production") {
@@ -44,9 +47,20 @@ export default defineConfig({
     port: 8080,
     host: true,
     allowedHosts: [".local"],
+    https: {
+      key: fs.readFileSync(path.resolve(__dirname, "./cert.key")),
+      cert: fs.readFileSync(path.resolve(__dirname, "./cert.crt")),
+    },
   },
   build: {
     sourcemap: true,
     minify: false,
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, "index.html"),
+        config: resolve(__dirname, "config.html"),
+        panel: resolve(__dirname, "panel.html"),
+      },
+    },
   },
 });

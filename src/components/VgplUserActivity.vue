@@ -5,6 +5,11 @@ import * as Steam from "@/SteamInterface";
 import VgplRecentSteamGameCard from "@/components/VgplRecentSteamGameCard.vue";
 import VgplErrorTemplate from "@/components/VgplErrorTemplate.vue";
 
+import type {
+  TwitchExtensionAuthResponse,
+  TwitchExtensionContextResponse,
+} from "@/common/interfaces/twitch.interface";
+
 const dataLoading: Ref<boolean> = ref(true); //starts loading immediately here
 const gameData: Ref<Steam.RecentGameCards | undefined> = ref<
   Steam.RecentGameCards | undefined
@@ -12,6 +17,24 @@ const gameData: Ref<Steam.RecentGameCards | undefined> = ref<
 const errorMessage: Ref<string | undefined> = ref<string>();
 
 const username: Ref<string> = ref<string>("Admin");
+
+window.Twitch.ext.onAuthorized((auth: TwitchExtensionAuthResponse) => {
+  console.log("AUTH:\n" + JSON.stringify(auth));
+});
+
+window.Twitch.ext.onContext(
+  (
+    context: TwitchExtensionContextResponse,
+    changedContextProperties: string[],
+  ) => {
+    console.log("CONTEXT:\n" + JSON.stringify(context));
+    console.log("CHANGED:\n" + JSON.stringify(changedContextProperties));
+  },
+);
+
+window.Twitch.ext.onError((err) => {
+  console.log("ERROR:\n" + JSON.stringify(err));
+});
 
 let TargetUser: Vgpl.OtherUser = {};
 Vgpl.GetUserInfo("Admin") //PUT CORRECT NAME HERE

@@ -1,6 +1,6 @@
-import './assets/base.css'
+import "./assets/base.css";
 
-import { createApp } from 'vue'
-import Config from './Config.vue'
+import { createApp } from "vue";
+import VgplStreamerConfig from "./components/VgplStreamerConfig.vue";
 
-createApp(Config).mount('#config')
+createApp(VgplStreamerConfig).mount("#config");

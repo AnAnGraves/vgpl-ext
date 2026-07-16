@@ -1,4 +1,7 @@
-import type { TwitchExtensionAuthResponse, TwitchExtensionContextResponse } from '@/common/interfaces/twitch.interface';
+import type {
+  TwitchExtensionAuthResponse,
+  TwitchExtensionContextResponse,
+} from "@/common/interfaces/twitch.interface";
 
 declare global {
   interface Window {
@@ -12,11 +15,25 @@ declare global {
             content: string;
           };
           onChanged: (callback: () => void) => void;
-          set: (segment: 'broadcaster', version: string, content: string) => void;
+          set: (
+            segment: "broadcaster",
+            version: string,
+            content: string,
+          ) => void;
         };
-        onAuthorized: (callback: (auth: TwitchExtensionAuthResponse) => void) => void;
-        onContext: (callback: (context: TwitchExtensionContextResponse, changedContextProperties: string[]) => void) => void;
+        onAuthorized: (
+          callback: (auth: TwitchExtensionAuthResponse) => void,
+        ) => void;
+        onError: (callback: (error: Error) => void) => void;
+        onContext: (
+          callback: (
+            context: TwitchExtensionContextResponse,
+            changedContextProperties: string[],
+          ) => void,
+        ) => void;
       };
     };
   }
 }
+
+export {};
