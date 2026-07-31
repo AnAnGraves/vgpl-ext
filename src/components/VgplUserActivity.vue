@@ -5,10 +5,7 @@ import * as Steam from "@/SteamInterface";
 import VgplRecentSteamGameCard from "@/components/VgplRecentSteamGameCard.vue";
 import VgplErrorTemplate from "@/components/VgplErrorTemplate.vue";
 
-import type {
-  TwitchExtensionAuthResponse,
-  TwitchExtensionContextResponse,
-} from "@/common/interfaces/twitch.interface";
+const username: Ref<string> = ref<string>("");
 
 const dataLoading: Ref<boolean> = ref(true); //starts loading immediately here
 const gameData: Ref<Steam.RecentGameCards | undefined> = ref<
@@ -16,45 +13,46 @@ const gameData: Ref<Steam.RecentGameCards | undefined> = ref<
 >();
 const errorMessage: Ref<string | undefined> = ref<string>();
 
-const username: Ref<string> = ref<string>("Admin");
-
-window.Twitch.ext.onAuthorized((auth: TwitchExtensionAuthResponse) => {
-  console.log("AUTH:\n" + JSON.stringify(auth));
+window.Twitch.ext.onAuthorized(() => {
+  UpdateTarget();
 });
 
-window.Twitch.ext.onContext(
-  (
-    context: TwitchExtensionContextResponse,
-    changedContextProperties: string[],
-  ) => {
-    console.log("CONTEXT:\n" + JSON.stringify(context));
-    console.log("CHANGED:\n" + JSON.stringify(changedContextProperties));
-  },
-);
+window.Twitch.ext.onContext(() => {});
 
 window.Twitch.ext.onError((err) => {
   console.log("ERROR:\n" + JSON.stringify(err));
 });
 
 let TargetUser: Vgpl.OtherUser = {};
-Vgpl.GetUserInfo("Admin") //PUT CORRECT NAME HERE
-  .then((response) => {
-    TargetUser = response;
 
-    //immediately load games if profile is linked
-    if (TargetUser.user) {
-      populateGames(TargetUser.user.steamid || "");
-    } else if (TargetUser.msg) {
+function UpdateTarget() {
+  if (window.Twitch.ext.configuration?.broadcaster?.content) {
+    const config = JSON.parse(
+      window.Twitch.ext.configuration.broadcaster.content,
+    );
+
+    username.value = config.username;
+  }
+
+  Vgpl.GetUserInfo(username.value)
+    .then((response) => {
+      TargetUser = response;
+
+      //immediately load games if profile is linked
+      if (TargetUser.user) {
+        populateGames(TargetUser.user.steamid || "");
+      } else if (TargetUser.msg) {
+        dataLoading.value = false;
+      } else {
+        dataLoading.value = false;
+        errorMessage.value = "Unknown error fetching user data!";
+      }
+    })
+    .catch((err) => {
       dataLoading.value = false;
-    } else {
-      dataLoading.value = false;
-      errorMessage.value = "Unknown error fetching user data!";
-    }
-  })
-  .catch((err) => {
-    dataLoading.value = false;
-    errorMessage.value = "Error fetching user data: " + err;
-  });
+      errorMessage.value = "Error fetching user data: " + err;
+    });
+}
 
 let CardIdx = 0;
 const MaxCardIdx = 65535;
@@ -66,7 +64,6 @@ function IndexForCard(): number {
 }
 
 function clearError() {
-  console.log("CLEAR");
   errorMessage.value = undefined;
 }
 
@@ -89,28 +86,29 @@ async function populateGames(steamid: string) {
     });
 
     gameData.value.push(...tmpArray);
+    dataLoading.value = false;
   } else {
     gameData.value = [];
     gameData.value.push(Steam.RecentErrorCard);
     errorMessage.value = "Server returned no game data!";
+    dataLoading.value = false;
   }
-
-  dataLoading.value = false;
 }
+
+dataLoading.value = false;
+
+defineExpose({ UpdateTarget });
 </script>
 
 <template>
   <div className="App">
-    <VgplErrorTemplate
-      v-if="!username.length"
-      message="Username Not Configured!"
-    />
+    <VgplErrorTemplate v-if="!TargetUser" message="Username Not Configured!" />
     <div
       v-else
       class="vgpl-main max-w-twitch-iframe flex flex-col items-center"
     >
       <div class="sticky top-0 z-10 flex w-full flex-row bg-neutral-950">
-        <div class="vgpl-small-title mb-3">Recent Steam Games</div>
+        <div class="vgpl-small-title mb-0.5">Recent Steam Games</div>
       </div>
 
       <div

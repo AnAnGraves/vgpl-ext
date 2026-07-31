@@ -1,25 +1,31 @@
 <script setup lang="tsx">
-import type {
-  TwitchExtensionAuthResponse,
-  TwitchExtensionContextResponse,
-} from "@/common/interfaces/twitch.interface";
-
 const errorMessage: Ref<string | null> = ref(null);
 const username: Ref<string> = ref("");
 
-window.Twitch.ext.onAuthorized((auth: TwitchExtensionAuthResponse) => {
-  console.log("AUTH:\n" + JSON.stringify(auth));
+const version: string = "1";
+
+const ready: Ref<boolean> = ref(false);
+
+if (window.Twitch.ext.configuration?.broadcaster?.content) {
+  const config = JSON.parse(
+    window.Twitch.ext.configuration.broadcaster.content,
+  );
+
+  username.value = config.username;
+}
+
+window.Twitch.ext.onAuthorized(() => {
+  if (window.Twitch.ext.configuration?.broadcaster?.content) {
+    const config = JSON.parse(
+      window.Twitch.ext.configuration.broadcaster.content,
+    );
+
+    username.value = config.username;
+  }
+  ready.value = true;
 });
 
-window.Twitch.ext.onContext(
-  (
-    context: TwitchExtensionContextResponse,
-    changedContextProperties: string[],
-  ) => {
-    console.log("CONTEXT:\n" + JSON.stringify(context));
-    console.log("CHANGED:\n" + JSON.stringify(changedContextProperties));
-  },
-);
+window.Twitch.ext.onContext(() => {});
 
 window.Twitch.ext.onError((err) => {
   console.log("ERROR:\n" + JSON.stringify(err));
@@ -32,9 +38,7 @@ window.Twitch.ext.configuration.onChanged(() => {
       const config = JSON.parse(
         window.Twitch.ext.configuration.broadcaster.content,
       );
-      console.log("Loaded configuration:", config);
 
-      // Apply your config changes here (e.g., updating UI elements)
       username.value = config.username;
     } catch (err) {
       console.error("Failed to parse broadcaster config: " + err);
@@ -47,32 +51,24 @@ function clearError() {
 }
 
 function setUsernameInConfig() {
-  console.log(
-    "setting broadcaster config: " +
-      JSON.stringify({ username: username.value }),
-  );
   window.Twitch.ext.configuration.set(
     "broadcaster",
-    "1",
+    version,
     JSON.stringify({ username: username.value }),
-  );
-  console.log(
-    "broadcaster config: " +
-      JSON.stringify(window.Twitch.ext.configuration.broadcaster),
   );
 }
 </script>
 
 <template>
   <div id="App">
-    <div id="Register" class="vgpl-container">
+    <div v-if="ready" class="vgpl-container">
       <div class="flex flex-row">
         <div class="vgpl-small-title">Streamer Config</div>
       </div>
 
       <div class="vgpl-profile-form">
         <form
-          name="update_email"
+          name="update_username"
           method="POST"
           @submit.prevent="setUsernameInConfig"
         >
@@ -103,5 +99,6 @@ function setUsernameInConfig() {
         <span class="text-body-large">{{ errorMessage }}</span>
       </div>
     </div>
+    <div v-else>Waiting for Twitch...</div>
   </div>
 </template>

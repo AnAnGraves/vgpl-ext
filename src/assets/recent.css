@@ -1,19 +1,21 @@
 /* CSS for the recent games interface */
 
 .vgpl-small-title {
-  @apply w-full text-center text-xl font-bold;
+  @apply mt-0 w-full text-center text-xl font-bold;
 }
 
 .vgpl-recent-card-container {
-  @apply m-0 flex h-screen w-full flex-col justify-start justify-self-center overflow-y-auto rounded border border-neutral-700;
+  @apply m-0 my-1 flex h-109 w-full flex-col justify-start gap-2 justify-self-center overflow-y-auto rounded border border-neutral-700 py-1;
 
   & > div {
-    @apply flex flex-row justify-center;
+    @apply mx-1 flex flex-row justify-center;
   }
 }
 
 .recent-card-main {
-  @apply m-1 flex w-75 flex-col rounded-md border border-gray-950 bg-gray-900 p-1;
+  --card-bg-color: oklch(23% 0.05 291.089);
+
+  @apply m-1 mb-0 flex w-75 flex-col rounded-md border border-violet-950 bg-(--card-bg-color) p-1;
 
   & > .card-title {
     @apply text-center text-lg font-semibold text-nowrap text-ellipsis;
@@ -24,7 +26,7 @@
   }
 
   & > .card-infobox {
-    @apply m-1 flex h-auto w-full flex-row p-0;
+    @apply m-0 mx-1 flex h-42 w-full flex-row p-0;
 
     & > .infobox-left {
       @apply m-1 mr-1 flex flex-col justify-center;
@@ -45,7 +47,7 @@
         }
 
         & > :nth-child(even) {
-          @apply text-sm font-normal whitespace-pre-wrap text-gray-300;
+          @apply text-sm font-normal whitespace-pre-wrap text-violet-300;
         }
       }
     }
@@ -58,13 +60,13 @@
       }
 
       & > :nth-child(even) {
-        @apply text-sm font-normal whitespace-pre-wrap text-gray-300;
+        @apply text-base font-normal whitespace-pre-wrap text-slate-300;
       }
     }
   }
 
   & > .card-summary-label {
-    @apply m-1 mx-auto flex w-95/100 flex-row justify-between rounded-t-sm bg-gray-950 p-1 px-2 hover:bg-neutral-950 active:bg-neutral-900;
+    @apply m-1 mx-auto flex w-95/100 flex-row justify-between rounded-t-sm bg-violet-950 p-1 px-2 hover:bg-neutral-950 active:bg-neutral-800;
 
     /* moves the contained items down on press, but not the actual label */
     &:active > div {
@@ -73,7 +75,7 @@
   }
 
   & > .card-summary-body {
-    @apply mx-auto -mt-1 mb-1 w-95/100 overflow-x-hidden rounded-b-sm bg-gray-800 p-2;
+    @apply mx-auto -mt-1 mb-1 w-95/100 overflow-x-hidden rounded-b-sm bg-violet-900 p-2;
 
     &.open {
       @apply h-[200] overflow-y-auto;

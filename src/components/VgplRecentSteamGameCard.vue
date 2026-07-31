@@ -6,21 +6,24 @@ interface Props {
   game: Steam.RecentGameCard;
 }
 
-const SummaryOpen: Ref<boolean> = ref(false);
+//const SummaryOpen: Ref<boolean> = ref(false);
 
 const props = defineProps<Props>();
-
+/*
 function GetSummaryClass() {
   return SummaryOpen.value
     ? "card-summary-body open"
     : "card-summary-body closed";
 }
+*/
 </script>
 
 <template>
   <div class="recent-card-main">
     <div class="card-title">
-      <a :href="props.game.url">{{ props.game.title }}</a>
+      <a :href="props.game.url" target="_blank" rel="noopener noreferrer">{{
+        props.game.title
+      }}</a>
     </div>
     <div class="card-infobox">
       <div class="infobox-left">
@@ -38,12 +41,13 @@ function GetSummaryClass() {
         <div>* {{ Steam.GetPlaytimeString(props.game.playtime_forever) }}</div>
       </div>
     </div>
+    <!---
     <div class="card-summary-label" @click="SummaryOpen = !SummaryOpen">
       <div>Summary</div>
       <div class="vgpl-dropdown-arrow">{{ SummaryOpen ? "^" : "v" }}</div>
     </div>
     <div :class="GetSummaryClass()">
       {{ SummaryOpen ? JSON.stringify(props.game.desc) : "· · ·" }}
-    </div>
+    </div>-->
   </div>
 </template>
