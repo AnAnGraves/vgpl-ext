@@ -1,5 +1,4 @@
 <script setup lang="tsx">
-import { ref } from "vue";
 import * as Steam from "@/SteamInterface";
 
 interface Props {
